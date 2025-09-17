@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: metering-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/metering}
+    username: ${SPRING_DATASOURCE_USERNAME:metering_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:secret}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+billable-metrics:
+  base-url: http://18.182.19.181:8081
+rate-plan:
+  base-url: http://13.230.194.245:8080
+
+logging:
+  level:
+    com.aforo.metering: DEBUG
+
+liquibase:
+  change-log: classpath:/db/changelog/db.changelog-master.yaml
+  default-schema: public

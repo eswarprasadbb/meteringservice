@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: metering
+      context: dev
+      changes:
+        - dropNotNullConstraint:
+            tableName: metering_transaction
+            columnName: currency_code
+            columnDataType: VARCHAR(3)
